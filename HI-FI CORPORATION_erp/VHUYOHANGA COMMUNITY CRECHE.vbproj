@@ -1,0 +1,469 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{BB95C52C-70B1-444A-80E5-40E69681A4AA}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>HI_FI_CORPORATION_erp.My.MyApplication</StartupObject>
+    <RootNamespace>HI_FI_CORPORATION_erp</RootNamespace>
+    <AssemblyName>HI-FI CORPORATION_erp</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>WindowsForms</MyType>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <TargetFrameworkProfile />
+    <PublishUrl>C:\Users\Precious\Desktop\Vhulatathevhe\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>3</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>HI-FI CORPORATION_erp.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>HI-FI CORPORATION_erp.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionExplicit>On</OptionExplicit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionCompare>Binary</OptionCompare>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionStrict>Off</OptionStrict>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>3A7496BE503BC19E986EE33B469FEB11D87BF372</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>VHULATATHEVHE COMMUNITY CRECHE_TemporaryKey.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>true</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>false</SignManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignAssembly>false</SignAssembly>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Windows.Forms" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="System.Threading.Tasks" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Analyticsfrm.Designer.vb">
+      <DependentUpon>Analyticsfrm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Analyticsfrm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BankAccount.Designer.vb">
+      <DependentUpon>BankAccount.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BankAccount.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Contactlogfrm.Designer.vb">
+      <DependentUpon>Contactlogfrm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Contactlogfrm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Customer.Designer.vb">
+      <DependentUpon>Customer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Customer.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CustomerInvoice.Designer.vb">
+      <DependentUpon>CustomerInvoice.vb</DependentUpon>
+    </Compile>
+    <Compile Include="CustomerInvoice.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="customermanagement.Designer.vb">
+      <DependentUpon>customermanagement.vb</DependentUpon>
+    </Compile>
+    <Compile Include="customermanagement.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Inventory\Inventory Dashboard frm.Designer.vb">
+      <DependentUpon>Inventory Dashboard frm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Inventory\Inventory Dashboard frm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Inventory\InventoryReport.Designer.vb">
+      <DependentUpon>InventoryReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Inventory\InventoryReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Inventory\Module1.vb" />
+    <Compile Include="Invoice\Invoice Report.Designer.vb">
+      <DependentUpon>Invoice Report.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Invoice\Invoice Report.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LogIn.Designer.vb">
+      <DependentUpon>LogIn.vb</DependentUpon>
+    </Compile>
+    <Compile Include="LogIn.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="New Lead frm.Designer.vb">
+      <DependentUpon>New Lead frm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="New Lead frm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CRM Folder\crmdashboard.Designer.vb">
+      <DependentUpon>crmdashboard.vb</DependentUpon>
+    </Compile>
+    <Compile Include="CRM Folder\crmdashboard.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Inventory\productMgtfrm.Designer.vb">
+      <DependentUpon>productMgtfrm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Inventory\productMgtfrm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Inventory\purchaseOrderfrm.Designer.vb">
+      <DependentUpon>purchaseOrderfrm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Inventory\purchaseOrderfrm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Invoice\Paymentfrm.Designer.vb">
+      <DependentUpon>Paymentfrm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Invoice\Paymentfrm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Invoice\Create Invoice.Designer.vb">
+      <DependentUpon>Create Invoice.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Invoice\Create Invoice.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Order form.Designer.vb">
+      <DependentUpon>Order form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Order form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Register.Designer.vb">
+      <DependentUpon>Register.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Register.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Sales Order.Designer.vb">
+      <DependentUpon>Sales Order.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Sales Order.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Sales\Form1.Designer.vb">
+      <DependentUpon>Form1.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Sales\Form1.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Invoice\Invoicw Management.Designer.vb">
+      <DependentUpon>Invoicw Management.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Invoice\Invoicw Management.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Sales\Productfrm.Designer.vb">
+      <DependentUpon>Productfrm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Sales\Productfrm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Sales\reportfrm.Designer.vb">
+      <DependentUpon>reportfrm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Sales\reportfrm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Sales\Salesfrm.Designer.vb">
+      <DependentUpon>Salesfrm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Sales\Salesfrm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Settings.Designer.vb">
+      <DependentUpon>Settings.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Settings.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Settingsfrm.Designer.vb">
+      <DependentUpon>Settingsfrm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Settingsfrm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Inventory\stockMovementsFrm.Designer.vb">
+      <DependentUpon>stockMovementsFrm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Inventory\stockMovementsFrm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Inventory\supplierMgtfrm.Designer.vb">
+      <DependentUpon>supplierMgtfrm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Inventory\supplierMgtfrm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Inventory\StockAdjust.Designer.vb">
+      <DependentUpon>StockAdjust.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Inventory\StockAdjust.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Suppliers.Designer.vb">
+      <DependentUpon>Suppliers.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Suppliers.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Vhuyohanga_Community_CrecheDataSet.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Vhuyohanga_Community_CrecheDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Vhuyohanga_Community_CrecheDataSet1.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Vhuyohanga_Community_CrecheDataSet1.xsd</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Analyticsfrm.resx">
+      <DependentUpon>Analyticsfrm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BankAccount.resx">
+      <DependentUpon>BankAccount.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Contactlogfrm.resx">
+      <DependentUpon>Contactlogfrm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Customer.resx">
+      <DependentUpon>Customer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CustomerInvoice.resx">
+      <DependentUpon>CustomerInvoice.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="customermanagement.resx">
+      <DependentUpon>customermanagement.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Inventory\Inventory Dashboard frm.resx">
+      <DependentUpon>Inventory Dashboard frm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Inventory\InventoryReport.resx">
+      <DependentUpon>InventoryReport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Inventory\productMgtfrm.resx">
+      <DependentUpon>productMgtfrm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Inventory\purchaseOrderfrm.resx">
+      <DependentUpon>purchaseOrderfrm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Inventory\stockMovementsFrm.resx">
+      <DependentUpon>stockMovementsFrm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Inventory\supplierMgtfrm.resx">
+      <DependentUpon>supplierMgtfrm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Invoice\Invoice Report.resx">
+      <DependentUpon>Invoice Report.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LogIn.resx">
+      <DependentUpon>LogIn.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="New Lead frm.resx">
+      <DependentUpon>New Lead frm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CRM Folder\crmdashboard.resx">
+      <DependentUpon>crmdashboard.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Invoice\Paymentfrm.resx">
+      <DependentUpon>Paymentfrm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Invoice\Create Invoice.resx">
+      <DependentUpon>Create Invoice.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Order form.resx">
+      <DependentUpon>Order form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Register.resx">
+      <DependentUpon>Register.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Sales Order.resx">
+      <DependentUpon>Sales Order.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Sales\Form1.resx">
+      <DependentUpon>Form1.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Invoice\Invoicw Management.resx">
+      <DependentUpon>Invoicw Management.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Sales\Productfrm.resx">
+      <DependentUpon>Productfrm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Sales\reportfrm.resx">
+      <DependentUpon>reportfrm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Sales\Salesfrm.resx">
+      <DependentUpon>Salesfrm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Settings.resx">
+      <DependentUpon>Settings.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Settingsfrm.resx">
+      <DependentUpon>Settingsfrm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Inventory\StockAdjust.resx">
+      <DependentUpon>StockAdjust.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Suppliers.resx">
+      <DependentUpon>Suppliers.vb</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Vhuyohanga_Community_CrecheDataSet.xsc">
+      <DependentUpon>Vhuyohanga_Community_CrecheDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="Vhuyohanga_Community_CrecheDataSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Vhuyohanga_Community_CrecheDataSet.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Vhuyohanga_Community_CrecheDataSet.xss">
+      <DependentUpon>Vhuyohanga_Community_CrecheDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="Vhuyohanga_Community_CrecheDataSet1.xsc">
+      <DependentUpon>Vhuyohanga_Community_CrecheDataSet1.xsd</DependentUpon>
+    </None>
+    <None Include="Vhuyohanga_Community_CrecheDataSet1.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Vhuyohanga_Community_CrecheDataSet1.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Vhuyohanga_Community_CrecheDataSet1.xss">
+      <DependentUpon>Vhuyohanga_Community_CrecheDataSet1.xsd</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Vhuyohanga Community Creche.accdb">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

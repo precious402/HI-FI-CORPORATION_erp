@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="Vhuyohanga_Community_CrecheDataSet1" targetNamespace="http://tempuri.org/Vhuyohanga_Community_CrecheDataSet1.xsd" xmlns:mstns="http://tempuri.org/Vhuyohanga_Community_CrecheDataSet1.xsd" xmlns="http://tempuri.org/Vhuyohanga_Community_CrecheDataSet1.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="MySettings" AppSettingsPropertyName="Vhuyohanga_Community_CrecheConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="Vhuyohanga_Community_CrecheConnectionString (MySettings)" PropertyReference="ApplicationSettings.HI_FI_CORPORATION_erp.My.MySettings.GlobalReference.Default.Vhuyohanga_Community_CrecheConnectionString" Provider="System.Data.OleDb" />
+        </Connections>
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="Vhuyohanga_Community_CrecheDataSet1" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="True" msprop:Generator_DataSetName="Vhuyohanga_Community_CrecheDataSet1" msprop:Generator_UserDSName="Vhuyohanga_Community_CrecheDataSet1">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded" />
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
