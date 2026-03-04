@@ -35,6 +35,8 @@ Partial Class Sales_Order
         Me.ComboBox2 = New System.Windows.Forms.ComboBox()
         Me.Label9 = New System.Windows.Forms.Label()
         Me.Panel3 = New System.Windows.Forms.Panel()
+        Me.TextBox10 = New System.Windows.Forms.TextBox()
+        Me.Label20 = New System.Windows.Forms.Label()
         Me.TextBox5 = New System.Windows.Forms.TextBox()
         Me.TextBox3 = New System.Windows.Forms.TextBox()
         Me.TextBox2 = New System.Windows.Forms.TextBox()
@@ -186,6 +188,8 @@ Partial Class Sales_Order
         '
         'Panel3
         '
+        Me.Panel3.Controls.Add(Me.TextBox10)
+        Me.Panel3.Controls.Add(Me.Label20)
         Me.Panel3.Controls.Add(Me.TextBox5)
         Me.Panel3.Controls.Add(Me.TextBox3)
         Me.Panel3.Controls.Add(Me.TextBox2)
@@ -201,9 +205,25 @@ Partial Class Sales_Order
         Me.Panel3.Size = New System.Drawing.Size(311, 166)
         Me.Panel3.TabIndex = 44
         '
+        'TextBox10
+        '
+        Me.TextBox10.Location = New System.Drawing.Point(89, 137)
+        Me.TextBox10.Name = "TextBox10"
+        Me.TextBox10.Size = New System.Drawing.Size(202, 20)
+        Me.TextBox10.TabIndex = 34
+        '
+        'Label20
+        '
+        Me.Label20.AutoSize = True
+        Me.Label20.Location = New System.Drawing.Point(8, 145)
+        Me.Label20.Name = "Label20"
+        Me.Label20.Size = New System.Drawing.Size(31, 13)
+        Me.Label20.TabIndex = 33
+        Me.Label20.Text = "Total"
+        '
         'TextBox5
         '
-        Me.TextBox5.Location = New System.Drawing.Point(89, 81)
+        Me.TextBox5.Location = New System.Drawing.Point(89, 55)
         Me.TextBox5.Multiline = True
         Me.TextBox5.Name = "TextBox5"
         Me.TextBox5.Size = New System.Drawing.Size(202, 20)
@@ -211,21 +231,21 @@ Partial Class Sales_Order
         '
         'TextBox3
         '
-        Me.TextBox3.Location = New System.Drawing.Point(89, 55)
+        Me.TextBox3.Location = New System.Drawing.Point(89, 29)
         Me.TextBox3.Name = "TextBox3"
         Me.TextBox3.Size = New System.Drawing.Size(202, 20)
         Me.TextBox3.TabIndex = 28
         '
         'TextBox2
         '
-        Me.TextBox2.Location = New System.Drawing.Point(89, 29)
+        Me.TextBox2.Location = New System.Drawing.Point(89, 3)
         Me.TextBox2.Name = "TextBox2"
         Me.TextBox2.Size = New System.Drawing.Size(202, 20)
         Me.TextBox2.TabIndex = 6
         '
         'TextBox6
         '
-        Me.TextBox6.Location = New System.Drawing.Point(89, 109)
+        Me.TextBox6.Location = New System.Drawing.Point(89, 81)
         Me.TextBox6.Name = "TextBox6"
         Me.TextBox6.Size = New System.Drawing.Size(202, 20)
         Me.TextBox6.TabIndex = 31
@@ -233,7 +253,7 @@ Partial Class Sales_Order
         'Label15
         '
         Me.Label15.AutoSize = True
-        Me.Label15.Location = New System.Drawing.Point(14, 63)
+        Me.Label15.Location = New System.Drawing.Point(8, 46)
         Me.Label15.Name = "Label15"
         Me.Label15.Size = New System.Drawing.Size(46, 13)
         Me.Label15.TabIndex = 3
@@ -241,7 +261,7 @@ Partial Class Sales_Order
         '
         'TextBox7
         '
-        Me.TextBox7.Location = New System.Drawing.Point(89, 135)
+        Me.TextBox7.Location = New System.Drawing.Point(89, 107)
         Me.TextBox7.Name = "TextBox7"
         Me.TextBox7.Size = New System.Drawing.Size(202, 20)
         Me.TextBox7.TabIndex = 32
@@ -249,7 +269,7 @@ Partial Class Sales_Order
         'Label16
         '
         Me.Label16.AutoSize = True
-        Me.Label16.Location = New System.Drawing.Point(11, 138)
+        Me.Label16.Location = New System.Drawing.Point(4, 114)
         Me.Label16.Name = "Label16"
         Me.Label16.Size = New System.Drawing.Size(54, 13)
         Me.Label16.TabIndex = 4
@@ -258,7 +278,7 @@ Partial Class Sales_Order
         'Label13
         '
         Me.Label13.AutoSize = True
-        Me.Label13.Location = New System.Drawing.Point(10, 109)
+        Me.Label13.Location = New System.Drawing.Point(8, 94)
         Me.Label13.Name = "Label13"
         Me.Label13.Size = New System.Drawing.Size(50, 13)
         Me.Label13.TabIndex = 1
@@ -267,7 +287,7 @@ Partial Class Sales_Order
         'Label17
         '
         Me.Label17.AutoSize = True
-        Me.Label17.Location = New System.Drawing.Point(11, 88)
+        Me.Label17.Location = New System.Drawing.Point(8, 72)
         Me.Label17.Name = "Label17"
         Me.Label17.Size = New System.Drawing.Size(49, 13)
         Me.Label17.TabIndex = 5
@@ -276,7 +296,7 @@ Partial Class Sales_Order
         'Label8
         '
         Me.Label8.AutoSize = True
-        Me.Label8.Location = New System.Drawing.Point(10, 38)
+        Me.Label8.Location = New System.Drawing.Point(4, 16)
         Me.Label8.Name = "Label8"
         Me.Label8.Size = New System.Drawing.Size(53, 13)
         Me.Label8.TabIndex = 1
@@ -336,9 +356,9 @@ Partial Class Sales_Order
         Me.Label7.AutoSize = True
         Me.Label7.Location = New System.Drawing.Point(6, 94)
         Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(73, 13)
+        Me.Label7.Size = New System.Drawing.Size(37, 13)
         Me.Label7.TabIndex = 24
-        Me.Label7.Text = "Order Number"
+        Me.Label7.Text = "Status"
         '
         'DateTimePicker1
         '
@@ -350,11 +370,11 @@ Partial Class Sales_Order
         'Label3
         '
         Me.Label3.AutoSize = True
-        Me.Label3.Location = New System.Drawing.Point(12, 55)
+        Me.Label3.Location = New System.Drawing.Point(9, 53)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(56, 13)
+        Me.Label3.Size = New System.Drawing.Size(37, 13)
         Me.Label3.TabIndex = 2
-        Me.Label3.Text = "OrderDate"
+        Me.Label3.Text = "Status"
         '
         'Button6
         '
@@ -554,4 +574,6 @@ Partial Class Sales_Order
     Friend WithEvents TextBox1 As TextBox
     Friend WithEvents TextBox9 As TextBox
     Friend WithEvents Label12 As Label
+    Friend WithEvents TextBox10 As TextBox
+    Friend WithEvents Label20 As Label
 End Class

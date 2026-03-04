@@ -226,4 +226,8 @@ Public Class Form1
     Private Sub Button6_Click(sender As Object, e As EventArgs)
         Suppliers.ShowDialog()
     End Sub
+
+    Private Sub Button6_Click_1(sender As Object, e As EventArgs) Handles Button6.Click
+        Bank_Dashboard.ShowDialog()
+    End Sub
 End Class

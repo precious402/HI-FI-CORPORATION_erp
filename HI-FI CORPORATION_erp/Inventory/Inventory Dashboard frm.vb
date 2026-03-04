@@ -90,4 +90,8 @@ Public Class Inventory_Dashboard_frm
     Private Sub Button11_Click(sender As Object, e As EventArgs) Handles btnSuppliers.Click
         Suppliers.ShowDialog()
     End Sub
+
+    Private Sub btnOverviewNav_Click(sender As Object, e As EventArgs) Handles btnOverviewNav.Click
+        Order_form.ShowDialog()
+    End Sub
 End Class

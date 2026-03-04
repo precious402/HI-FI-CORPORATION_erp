@@ -44,6 +44,7 @@ Partial Class Form1
         Me.lblQualified = New System.Windows.Forms.Label()
         Me.lblNew = New System.Windows.Forms.Label()
         Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.Button5 = New System.Windows.Forms.Button()
         Me.Button4 = New System.Windows.Forms.Button()
         Me.Button3 = New System.Windows.Forms.Button()
         Me.Button2 = New System.Windows.Forms.Button()
@@ -53,7 +54,7 @@ Partial Class Form1
         Me.btnCustomerMgmt = New System.Windows.Forms.Button()
         Me.btnSalesReport = New System.Windows.Forms.Button()
         Me.btnAddSales = New System.Windows.Forms.Button()
-        Me.Button5 = New System.Windows.Forms.Button()
+        Me.Button6 = New System.Windows.Forms.Button()
         Me.SalesOverview.SuspendLayout()
         Me.Panel2.SuspendLayout()
         Me.SuspendLayout()
@@ -267,6 +268,7 @@ Partial Class Form1
         '
         'Panel2
         '
+        Me.Panel2.Controls.Add(Me.Button6)
         Me.Panel2.Controls.Add(Me.Button5)
         Me.Panel2.Controls.Add(Me.Button4)
         Me.Panel2.Controls.Add(Me.Button3)
@@ -282,6 +284,15 @@ Partial Class Form1
         Me.Panel2.Name = "Panel2"
         Me.Panel2.Size = New System.Drawing.Size(809, 99)
         Me.Panel2.TabIndex = 1
+        '
+        'Button5
+        '
+        Me.Button5.Location = New System.Drawing.Point(5, 62)
+        Me.Button5.Name = "Button5"
+        Me.Button5.Size = New System.Drawing.Size(75, 23)
+        Me.Button5.TabIndex = 21
+        Me.Button5.Text = "Order"
+        Me.Button5.UseVisualStyleBackColor = True
         '
         'Button4
         '
@@ -374,14 +385,14 @@ Partial Class Form1
         Me.btnAddSales.Text = "Add Sales"
         Me.btnAddSales.UseVisualStyleBackColor = False
         '
-        'Button5
+        'Button6
         '
-        Me.Button5.Location = New System.Drawing.Point(5, 62)
-        Me.Button5.Name = "Button5"
-        Me.Button5.Size = New System.Drawing.Size(75, 23)
-        Me.Button5.TabIndex = 21
-        Me.Button5.Text = "Order"
-        Me.Button5.UseVisualStyleBackColor = True
+        Me.Button6.Location = New System.Drawing.Point(86, 62)
+        Me.Button6.Name = "Button6"
+        Me.Button6.Size = New System.Drawing.Size(75, 23)
+        Me.Button6.TabIndex = 2
+        Me.Button6.Text = "Bank"
+        Me.Button6.UseVisualStyleBackColor = True
         '
         'Form1
         '
@@ -433,4 +444,5 @@ Partial Class Form1
     Friend WithEvents Button3 As Button
     Friend WithEvents Button4 As Button
     Friend WithEvents Button5 As Button
+    Friend WithEvents Button6 As Button
 End Class

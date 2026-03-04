@@ -105,16 +105,34 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Bank Dashboard.Designer.vb">
+      <DependentUpon>Bank Dashboard.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Bank Dashboard.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Cart.Designer.vb">
+      <DependentUpon>Cart.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Cart.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Analyticsfrm.Designer.vb">
       <DependentUpon>Analyticsfrm.vb</DependentUpon>
     </Compile>
     <Compile Include="Analyticsfrm.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="BankAccount.Designer.vb">
-      <DependentUpon>BankAccount.vb</DependentUpon>
+    <Compile Include="Bank Account.Designer.vb">
+      <DependentUpon>Bank Account.vb</DependentUpon>
     </Compile>
-    <Compile Include="BankAccount.vb">
+    <Compile Include="Bank Account.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BankTransaction.Designer.vb">
+      <DependentUpon>BankTransaction.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BankTransaction.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Contactlogfrm.Designer.vb">
@@ -313,11 +331,20 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Bank Dashboard.resx">
+      <DependentUpon>Bank Dashboard.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Cart.resx">
+      <DependentUpon>Cart.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Analyticsfrm.resx">
       <DependentUpon>Analyticsfrm.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="BankAccount.resx">
-      <DependentUpon>BankAccount.vb</DependentUpon>
+    <EmbeddedResource Include="Bank Account.resx">
+      <DependentUpon>Bank Account.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BankTransaction.resx">
+      <DependentUpon>BankTransaction.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Contactlogfrm.resx">
       <DependentUpon>Contactlogfrm.vb</DependentUpon>

@@ -304,7 +304,7 @@ Partial Class Invoicw_Management
         'Label11
         '
         Me.Label11.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
-        Me.Label11.Location = New System.Drawing.Point(109, 204)
+        Me.Label11.Location = New System.Drawing.Point(109, 116)
         Me.Label11.Name = "Label11"
         Me.Label11.Size = New System.Drawing.Size(172, 21)
         Me.Label11.TabIndex = 12
@@ -312,7 +312,7 @@ Partial Class Invoicw_Management
         'Label10
         '
         Me.Label10.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
-        Me.Label10.Location = New System.Drawing.Point(109, 164)
+        Me.Label10.Location = New System.Drawing.Point(109, 202)
         Me.Label10.Name = "Label10"
         Me.Label10.Size = New System.Drawing.Size(172, 21)
         Me.Label10.TabIndex = 11
@@ -320,7 +320,7 @@ Partial Class Invoicw_Management
         'Label9
         '
         Me.Label9.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
-        Me.Label9.Location = New System.Drawing.Point(113, 117)
+        Me.Label9.Location = New System.Drawing.Point(109, 151)
         Me.Label9.Name = "Label9"
         Me.Label9.Size = New System.Drawing.Size(168, 26)
         Me.Label9.TabIndex = 10
@@ -328,7 +328,7 @@ Partial Class Invoicw_Management
         'Label8
         '
         Me.Label8.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
-        Me.Label8.Location = New System.Drawing.Point(113, 75)
+        Me.Label8.Location = New System.Drawing.Point(109, 74)
         Me.Label8.Name = "Label8"
         Me.Label8.Size = New System.Drawing.Size(168, 24)
         Me.Label8.TabIndex = 9
@@ -346,7 +346,7 @@ Partial Class Invoicw_Management
         'Label6
         '
         Me.Label6.AutoSize = True
-        Me.Label6.Location = New System.Drawing.Point(3, 204)
+        Me.Label6.Location = New System.Drawing.Point(3, 208)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(30, 15)
         Me.Label6.TabIndex = 3
@@ -355,7 +355,7 @@ Partial Class Invoicw_Management
         'Label5
         '
         Me.Label5.AutoSize = True
-        Me.Label5.Location = New System.Drawing.Point(3, 164)
+        Me.Label5.Location = New System.Drawing.Point(3, 162)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(55, 15)
         Me.Label5.TabIndex = 2
@@ -364,7 +364,7 @@ Partial Class Invoicw_Management
         'Label4
         '
         Me.Label4.AutoSize = True
-        Me.Label4.Location = New System.Drawing.Point(3, 117)
+        Me.Label4.Location = New System.Drawing.Point(3, 122)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(77, 15)
         Me.Label4.TabIndex = 1
@@ -391,7 +391,7 @@ Partial Class Invoicw_Management
         Me.Controls.Add(Me.DataGridView1)
         Me.Font = New System.Drawing.Font("Candara", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Name = "Invoicw_Management"
-        Me.Text = " "
+        Me.Text = " Invoice Management"
         Me.WindowState = System.Windows.Forms.FormWindowState.Maximized
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel1.ResumeLayout(False)

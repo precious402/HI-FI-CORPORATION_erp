@@ -1,14 +1,14 @@
 ﻿Imports System.Data.OleDb
 
 Public Class Sales_Order
-
-    ' =========================
-    ' CONFIG
-    ' =========================
-    'Private ReadOnly connectionString As String =
-    '    "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=|DataDirectory|\Inventory.accdb;"
+    'Public Property Product As String
+    'Public Property Quantity As Integer
+    'Public Property Unit_Price As Decimal
 
     Private ProductPrice As Decimal = 0D
+
+
+
 
     ' =========================
     ' FORM LOAD
@@ -20,6 +20,8 @@ Public Class Sales_Order
         LoadCompanyInfo()
         LoadData()
         LoadSalesOrderIntoGrid()
+
+        CalculateTotal()
 
     End Sub
 
@@ -76,46 +78,70 @@ Public Class Sales_Order
     Private Sub ComboBox1_SelectedIndexChanged(sender As Object, e As EventArgs) _
         Handles ComboBox1.SelectedIndexChanged
 
-        If ComboBox1.SelectedIndex = -1 Then Exit Sub
-
-        Using conn As New OleDbConnection(connectionString)
-            conn.Open()
-
-            Using cmd As New OleDbCommand(
-                "SELECT Unit_Cost FROM ProductManagement WHERE Product_Name = ?", conn)
-
-                cmd.Parameters.AddWithValue("?", ComboBox1.Text)
-
-                Using dr = cmd.ExecuteReader()
-                    If dr.Read() Then
-                        ProductPrice = CDec(dr("Unit_Cost"))
-                        TextBox2.Text = ProductPrice.ToString("0.00")
-                    End If
-                End Using
-            End Using
+        Using r = GetRow("[ProductManagement]", "[Product_Name]", ComboBox1.Text)
+            If r.Read() Then
+                ProductPrice = CDec(r("Unit_Cost").ToString)
+                TextBox2.Text = ProductPrice
+            End If
         End Using
-
         CalculateTotal()
     End Sub
+
+    Private Function GetRow(table As String, Field As String, Value As String) As OleDbDataReader
+        Dim Conn As New OleDbConnection(connectionString)
+        Dim cmd As New OleDbCommand($"SELECT * FROM {table} WHERE {Field} = ?", Conn)
+        cmd.Parameters.Add("?", OleDbType.VarChar).Value = Value
+        Conn.Open()
+        Return cmd.ExecuteReader(CommandBehavior.CloseConnection)
+    End Function
 
     ' =========================
     ' CALCULATE TOTAL
     ' =========================
     Private Sub CalculateTotal()
-        Dim qty As Decimal
-        Dim discount As Decimal
+        Dim Price As Decimal = 0D
+        Dim qty As Integer = 1
+        Dim Discount As Decimal = 0D
+        Dim SubTotal As Decimal = 0D
+        Dim Vat As Decimal = 0D
+        Dim Total As Decimal = 0D
 
-        Decimal.TryParse(TextBox3.Text, qty)
-        Decimal.TryParse(TextBox5.Text, discount)
+        If Not Decimal.TryParse(TextBox2.Text, Price) Then
+            'MessageBox.Show("Enter a valid Price")
+            Exit Sub
+        End If
 
-        Dim subTotal As Decimal = qty * ProductPrice
-        subTotal -= subTotal * (discount / 100D)
+        If Not Integer.TryParse(TextBox3.Text, qty) Then
+            qty = 1
+        End If
 
-        Dim vat As Decimal = subTotal * 0.15D
-        Dim total As Decimal = subTotal + vat
+        If Not Decimal.TryParse(TextBox5.Text, Discount) Then
+            Discount = 0D
+        End If
 
-        TextBox6.Text = total.ToString("0.00")   ' Total
-        TextBox7.Text = vat.ToString("0.00")     ' VAT
+        'Decimal.TryParse(TextBox2.Text, Price)
+        'Integer.TryParse(TextBox3.Text, qty)
+        'Decimal.TryParse(TextBox5.Text, Discount)
+
+        SubTotal = Price * qty
+
+        SubTotal = SubTotal - Discount
+        If SubTotal < 0 Then SubTotal = 0
+        Vat = SubTotal * 0.15
+
+        Total = SubTotal + Vat
+
+        'If TextBox3.Text = "" Then
+        '    TextBox3.Text = 1
+        'End If
+
+
+    
+        TextBox6.Text = SubTotal.ToString("F2")
+        TextBox7.Text = Vat.ToString("F2")
+        TextBox10.Text = Total.ToString
+
+
     End Sub
 
     Private Sub TextBox3_TextChanged(sender As Object, e As EventArgs) _
@@ -138,7 +164,6 @@ Public Class Sales_Order
     ' SAVE SALES ORDER
     ' =========================
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-
         If ComboBox2.SelectedIndex < 0 Or ComboBox1.SelectedIndex < 0 Then
             MessageBox.Show("Select Customer and product first.")
             Exit Sub
@@ -166,8 +191,19 @@ Public Class Sales_Order
                     cmd.Parameters.AddWithValue("?", TextBox5.Text)
                     cmd.Parameters.AddWithValue("?", TextBox7.Text)
                     cmd.Parameters.AddWithValue("?", TextBox6.Text)
+                    'cmd.Parameters.AddWithValue("?", TextBox8.Text)
 
                     cmd.ExecuteNonQuery()
+                End Using
+                ' Update product stock
+                Using cmdStock As New OleDbCommand(
+                    "UPDATE ProductManagement
+                    SET Current_Stock = IIf(Current_Stock Is Null, 0, Current_Stock) - ? 
+                    WHERE ProductID = ?", conn)
+
+                    cmdStock.Parameters.Add("?", OleDbType.Integer).Value = TextBox5.Text
+                    cmdStock.Parameters.Add("?", OleDbType.VarChar).Value = TextBox3.Text
+                    cmdStock.ExecuteNonQuery()
                 End Using
             End Using
             LoadSalesOrderIntoGrid()
@@ -182,24 +218,26 @@ Public Class Sales_Order
 
                 'Ensure DataGridView columns exist before adding rows
 
-                'invform.SetupInvoiceGrid()
+                invform.SetupDataGridView()
 
                 'Pre-Fill customer
-                invform.ComboBox1.Text = ComboBox1.Text
+                invform.ComboBox2.Text = ComboBox2.Text
 
                 For Each row As DataGridViewRow In DataGridView1.Rows
                     If row.IsNewRow Then Continue For
 
-                    Dim newRow = invform.DataGridView1.Rows(invform.DataGridView1.Rows.Add)
-                    newRow.Cells("Product").Value = row.Cells("Product").Value
-                    newRow.Cells("Quantity").Value = row.Cells("Quantity").Value
-                    newRow.Cells("Unit_Cost").Value = row.Cells("Unit_Cost").Value
-                    newRow.Cells("Discount").Value = 0
+                    Dim inv As New Create_Invoice()
+                    inv.SelectedProduct = row.Cells("Product").Value.ToString()
+                    inv.SelectedDiscount = row.Cells("Quantity").Value.ToString()
+                    inv.SelectedUnit_Cost = row.Cells("Unit_Cost").Value.ToString()
+                    inv.SelectedDiscount = 0D
+
+                    inv.ShowDialog()
                 Next
 
                 invform.Update()
 
-                invform.Show()
+
             End If
 
             LoadData()
@@ -208,7 +246,22 @@ Public Class Sales_Order
             MessageBox.Show("Save failed: " & ex.Message)
         End Try
 
+    End Sub
 
+    Private Sub PromptInvoice(transactionNumber As String)
+        'If ComboBox2.Text.Trim().ToLower = "won" Then
+        '    Dim Results As DialogResult = MessageBox.Show($"Sale has been successfully saved under stage: Won." & vbCrLf & $"Do you want to create an sale Order for transaction no:{transactionNumber}?", "Create Order?", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
+        '    If Results = DialogResult.Yes Then
+
+        Dim Create_Invoice As New Create_Invoice()
+        ' Create_Invoice.colProduct.Text = ComboBox1.Text
+        ' Sales_Order.TextBox3.Text = TextBox2.Text
+        Create_Invoice.TextBox1.Text = TextBox2.Text
+        Create_Invoice.ComboBox1.Text = ComboBox2.Text
+        Create_Invoice.ShowDialog()
+
+        '    End If
+        'End If
     End Sub
 
 
@@ -262,7 +315,7 @@ Public Class Sales_Order
     ' =========================
     ' SETUP GRID
     ' =========================
-    Private Sub SetupDataGridView()
+    Public Sub SetupDataGridView()
         DataGridView1.AutoGenerateColumns = True
         DataGridView1.AllowUserToAddRows = False
         DataGridView1.ReadOnly = True
@@ -331,5 +384,18 @@ Handles DataGridView1.CellBeginEdit
                 End Using
             End Using
         End Using
+    End Sub
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+
+
+    End Sub
+
+    Private Sub TextBox6_TextChanged(sender As Object, e As EventArgs) Handles TextBox6.TextChanged
+
+    End Sub
+
+    Private Sub Label8_Click(sender As Object, e As EventArgs) Handles Label8.Click
+
     End Sub
 End Class

@@ -3,6 +3,8 @@ Imports System.Text
 Imports System.Data.OleDb
 
 Public Class Salesfrm
+
+
     ' Fields (you can remove unused ones)
     Dim Customer As String
     Dim Quantity As Integer
@@ -116,7 +118,7 @@ Public Class Salesfrm
 
     Private Sub LoadData()
         Try
-            Using conn As New OleDbConnection(ConnectionString)
+            Using conn As New OleDbConnection(connectionString)
                 conn.Open()
 
                 Dim sql As String = "Select * FROM[Sales]"
@@ -205,6 +207,27 @@ Public Class Salesfrm
     '    MessageBox.Show("Sale saved to: " & SalesFilePath, "Saved")
     'End Sub
 
+    Private Sub LoadSalesOrderIntoGrid()
+
+    End Sub
+
+    Private Sub PromptInvoiceAfterWonStage(transactionNumber As String)
+        If ComboBox2.Text.Trim().ToLower = "won" Then
+            Dim Results As DialogResult = MessageBox.Show($"Sale has been successfully saved under stage: Won." & vbCrLf & $"Do you want to create an sale Order for transaction no:{transactionNumber}?", "Create Order?", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
+            If Results = DialogResult.Yes Then
+
+                Dim Sales_Order As New Sales_Order()
+                Sales_Order.ComboBox1.Text = ComboBox3.Text
+                Sales_Order.TextBox3.Text = TextBox2.Text
+                Sales_Order.TextBox2.Text = TextBox3.Text
+                Sales_Order.ComboBox2.Text = ComboBox1.Text
+                Sales_Order.ShowDialog()
+
+            End If
+        End If
+    End Sub
+
+
     ' --------------------------
     ' Save button click
     ' --------------------------
@@ -226,7 +249,7 @@ Public Class Salesfrm
 
 
         Try
-            Using Conn As New OleDbConnection(ConnectionString)
+            Using Conn As New OleDbConnection(connectionString)
                 Conn.Open()
 
                 Using Cmd As New OleDbCommand(
@@ -244,14 +267,16 @@ Public Class Salesfrm
 
                     Cmd.ExecuteNonQuery()
                 End Using
+
                 Conn.Close()
                 LoadData()
                 Dim dash = TryCast(Me.Owner, Form1)
                 If dash IsNot Nothing Then
                     dash.LoadTotalsFromFile()
-                    dash.RefreshLabels
+                    dash.RefreshLabels()
                 End If
             End Using
+
 
             MessageBox.Show("Sales Saved!")
         Catch ex As Exception
@@ -406,10 +431,15 @@ Public Class Salesfrm
                 dash.LoadTotalsFromFile()
                 dash.RefreshLabels()
             End If
+            Dim Stage As String = ComboBox2.Text.Trim()
+            Stage = Stage.Substring(0, 1).ToUpper() & Stage.Substring(1).ToLower
+            Stage = Stage
             MessageBox.Show("Sale Updated Successfully")
         Catch ex As Exception
             MessageBox.Show("Update Failed:" & ex.Message)
         End Try
+
+        PromptInvoiceAfterWonStage(TextBox1.Text.Trim())
     End Sub
     ' -------------------------------
     ' LOAD PRODUCTS FROM DATABASE

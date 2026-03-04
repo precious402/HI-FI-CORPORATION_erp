@@ -91,12 +91,12 @@ Public Class Order_form
         row.Cells("Total").Value = Math.Round(total, 2)
     End Sub
 
-    Private Sub LoadData()
+    Public Sub LoadData()
         Try
             Using conn As New OleDbConnection(connectionString)
                 conn.Open()
 
-                Dim sql As String = "Select * FROM[Order]"
+                Dim sql As String = "Select * FROM  [Order]"
                 Dim adapter As New OleDbDataAdapter(sql, conn)
                 Dim table As New DataTable
                 adapter.Fill(table)
@@ -127,11 +127,10 @@ Public Class Order_form
 
     ' Save all rows to PurchaseOrders table
     Private Sub ButtonSave_Click(sender As Object, e As EventArgs) Handles Button4.Click
-        If ComboBox2.SelectedIndex < 0 Then
-            MessageBox.Show("Please select a supplier.")
+        If ComboBox2.SelectedIndex < 0 Or ComboBox1.SelectedIndex < 0 Then
+            MessageBox.Show("Select Customer and product first.")
             Exit Sub
         End If
-
         Dim supplier As String = ComboBox2.Text
         Dim poDate As Date = DateTimePicker1.Value
         Dim poID As String = "PO" & DateTime.Now.ToString("yyyyMMddHHmmss")
@@ -140,23 +139,26 @@ Public Class Order_form
             Using conn As New OleDbConnection(connectionString)
                 conn.Open()
 
-                For Each row As DataGridViewRow In DataGridView1.Rows
-                    If row.IsNewRow Then Continue For
+                Using cmd As New OleDbCommand(
+                    "INSERT INTO [Order] " &
+                    "(PO_ID, Supplier, PO_Date, Product, Quantity, Unit_Cost, Discount, VAT, Total, Status ) " &
+                    "VALUES (?,?,?,?,?,?,?,?,?,?)", conn)
 
-                    Using cmd As New OleDbCommand("INSERT INTO [Order] (PO_ID, Supplier, PO_Date, Product, Quantity, Unit_Cost, Discount, LineTotal, VAT, Total) VALUES (?,?,?,?,?,?,?,?,?,?)", conn)
-                        cmd.Parameters.AddWithValue("@PO_ID", poID)
-                        cmd.Parameters.AddWithValue("@Supplier", supplier)
-                        cmd.Parameters.AddWithValue("@PO_Date", poDate)
-                        cmd.Parameters.AddWithValue("@Product", ComboBox1.Text)
-                        cmd.Parameters.AddWithValue("@Quantity", TextBox3.Text)
-                        cmd.Parameters.AddWithValue("@Unit_Cost", TextBox8.Text)
-                        cmd.Parameters.AddWithValue("@Discount", TextBox5.Text)
-                        cmd.Parameters.AddWithValue("@LineTotal", TextBox6)
-                        cmd.Parameters.AddWithValue("@VAT", TextBox7.Text)
-                        cmd.Parameters.AddWithValue("@Total", TextBox7.Text)
-                        cmd.ExecuteNonQuery()
-                    End Using
-                Next
+                    cmd.Parameters.AddWithValue("@PO_ID", poID)
+                    cmd.Parameters.AddWithValue("@Supplier", supplier)
+                    cmd.Parameters.AddWithValue("@PO_Date", poDate)
+                    'cmd.Parameters.AddWithValue("?", ComboBox2.Text)
+                    cmd.Parameters.AddWithValue("?", ComboBox1.Text)
+                    cmd.Parameters.AddWithValue("?", TextBox3.Text)
+                    cmd.Parameters.AddWithValue("?", ProductPrice)
+                    cmd.Parameters.AddWithValue("?", TextBox5.Text)
+                    cmd.Parameters.AddWithValue("?", TextBox7.Text)
+                    cmd.Parameters.AddWithValue("?", TextBox6.Text)
+                    cmd.Parameters.AddWithValue("?", TextBox8.Text)
+
+                    cmd.ExecuteNonQuery()
+                End Using
+
 
                 conn.Close()
             End Using
@@ -169,8 +171,7 @@ Public Class Order_form
             MessageBox.Show("Failed to save: " & ex.Message)
         End Try
         LoadData()
-
-
+        Account_Payables.ShowDialog()
     End Sub
 
     Private Function GetRow(table As String, field As String, value As String) As OleDbDataReader
@@ -243,6 +244,7 @@ Public Class Order_form
 
     Private Sub Order_form_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         LoadData()
+
         LoadSuppliers()
         LoadProductsToComboBox()
         LoadCompanyInfo()
@@ -284,6 +286,21 @@ Public Class Order_form
 
     Private Sub TextBox5_TextChanged(sender As Object, e As EventArgs) Handles TextBox5.TextChanged
         CalculateTotal()
+    End Sub
+
+    Public Sub ColorGrid()
+        For Each row As DataGridViewRow In DataGridView1.Rows
+
+            If row.IsNewRow Then Continue For
+            If row.Cells("Status").Value IsNot Nothing Then
+                Dim StatusValue As String = row.Cells("Status").Value.ToString()
+                If StatusValue = "Paid" Then
+                    row.DefaultCellStyle.BackColor = Color.LightBlue
+                ElseIf StatusValue = "Pending" Then
+                    row.DefaultCellStyle.BackColor = Color.LightPink
+                End If
+            End If
+        Next
     End Sub
 
     Private Sub Label21_Click(sender As Object, e As EventArgs)

@@ -39,11 +39,15 @@ Partial Class Paymentfrm
         Me.Button2 = New System.Windows.Forms.Button()
         Me.Button3 = New System.Windows.Forms.Button()
         Me.ComboBox1 = New System.Windows.Forms.ComboBox()
-        Me.Label8 = New System.Windows.Forms.Label()
-        Me.TextBox6 = New System.Windows.Forms.TextBox()
         Me.Label9 = New System.Windows.Forms.Label()
         Me.TextBox7 = New System.Windows.Forms.TextBox()
+        Me.ComboBox2 = New System.Windows.Forms.ComboBox()
+        Me.Label10 = New System.Windows.Forms.Label()
         Me.Button4 = New System.Windows.Forms.Button()
+        Me.TextBox6 = New System.Windows.Forms.TextBox()
+        Me.Label8 = New System.Windows.Forms.Label()
+        Me.Label11 = New System.Windows.Forms.Label()
+        Me.TextBox8 = New System.Windows.Forms.TextBox()
         Me.SuspendLayout()
         '
         'Label1
@@ -85,11 +89,11 @@ Partial Class Paymentfrm
         'Label5
         '
         Me.Label5.AutoSize = True
-        Me.Label5.Location = New System.Drawing.Point(14, 131)
+        Me.Label5.Location = New System.Drawing.Point(15, 187)
         Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(40, 16)
+        Me.Label5.Size = New System.Drawing.Size(44, 16)
         Me.Label5.TabIndex = 4
-        Me.Label5.Text = "Amount"
+        Me.Label5.Text = "TotalDue"
         '
         'Label6
         '
@@ -103,7 +107,7 @@ Partial Class Paymentfrm
         'Label7
         '
         Me.Label7.AutoSize = True
-        Me.Label7.Location = New System.Drawing.Point(12, 189)
+        Me.Label7.Location = New System.Drawing.Point(12, 131)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New System.Drawing.Size(34, 16)
         Me.Label7.TabIndex = 6
@@ -135,7 +139,7 @@ Partial Class Paymentfrm
         '
         'TextBox3
         '
-        Me.TextBox3.Location = New System.Drawing.Point(120, 126)
+        Me.TextBox3.Location = New System.Drawing.Point(120, 186)
         Me.TextBox3.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.TextBox3.Name = "TextBox3"
         Me.TextBox3.Size = New System.Drawing.Size(200, 21)
@@ -151,7 +155,7 @@ Partial Class Paymentfrm
         '
         'TextBox5
         '
-        Me.TextBox5.Location = New System.Drawing.Point(120, 184)
+        Me.TextBox5.Location = New System.Drawing.Point(120, 128)
         Me.TextBox5.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.TextBox5.Name = "TextBox5"
         Me.TextBox5.Size = New System.Drawing.Size(200, 21)
@@ -160,7 +164,7 @@ Partial Class Paymentfrm
         'Button1
         '
         Me.Button1.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(0, Byte), Integer))
-        Me.Button1.Location = New System.Drawing.Point(5, 275)
+        Me.Button1.Location = New System.Drawing.Point(1, 349)
         Me.Button1.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(89, 28)
@@ -171,7 +175,7 @@ Partial Class Paymentfrm
         'Button2
         '
         Me.Button2.BackColor = System.Drawing.Color.Yellow
-        Me.Button2.Location = New System.Drawing.Point(98, 275)
+        Me.Button2.Location = New System.Drawing.Point(98, 349)
         Me.Button2.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.Button2.Name = "Button2"
         Me.Button2.Size = New System.Drawing.Size(84, 28)
@@ -182,7 +186,7 @@ Partial Class Paymentfrm
         'Button3
         '
         Me.Button3.BackColor = System.Drawing.Color.Lime
-        Me.Button3.Location = New System.Drawing.Point(188, 277)
+        Me.Button3.Location = New System.Drawing.Point(188, 349)
         Me.Button3.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(86, 28)
@@ -198,30 +202,14 @@ Partial Class Paymentfrm
         Me.ComboBox1.Size = New System.Drawing.Size(200, 24)
         Me.ComboBox1.TabIndex = 19
         '
-        'Label8
-        '
-        Me.Label8.AutoSize = True
-        Me.Label8.Location = New System.Drawing.Point(12, 246)
-        Me.Label8.Name = "Label8"
-        Me.Label8.Size = New System.Drawing.Size(62, 16)
-        Me.Label8.TabIndex = 20
-        Me.Label8.Text = "Total Amount"
-        '
-        'TextBox6
-        '
-        Me.TextBox6.Location = New System.Drawing.Point(120, 241)
-        Me.TextBox6.Name = "TextBox6"
-        Me.TextBox6.Size = New System.Drawing.Size(200, 21)
-        Me.TextBox6.TabIndex = 21
-        '
         'Label9
         '
         Me.Label9.AutoSize = True
         Me.Label9.Location = New System.Drawing.Point(14, 219)
         Me.Label9.Name = "Label9"
-        Me.Label9.Size = New System.Drawing.Size(41, 16)
+        Me.Label9.Size = New System.Drawing.Size(78, 16)
         Me.Label9.TabIndex = 22
-        Me.Label9.Text = "Change"
+        Me.Label9.Text = "PaymentAmount"
         '
         'TextBox7
         '
@@ -230,14 +218,63 @@ Partial Class Paymentfrm
         Me.TextBox7.Size = New System.Drawing.Size(200, 21)
         Me.TextBox7.TabIndex = 23
         '
+        'ComboBox2
+        '
+        Me.ComboBox2.FormattingEnabled = True
+        Me.ComboBox2.Location = New System.Drawing.Point(120, 241)
+        Me.ComboBox2.Name = "ComboBox2"
+        Me.ComboBox2.Size = New System.Drawing.Size(200, 24)
+        Me.ComboBox2.TabIndex = 25
+        '
+        'Label10
+        '
+        Me.Label10.AutoSize = True
+        Me.Label10.Location = New System.Drawing.Point(14, 249)
+        Me.Label10.Name = "Label10"
+        Me.Label10.Size = New System.Drawing.Size(59, 16)
+        Me.Label10.TabIndex = 26
+        Me.Label10.Text = "Bank Name"
+        '
         'Button4
         '
-        Me.Button4.Location = New System.Drawing.Point(280, 280)
+        Me.Button4.Location = New System.Drawing.Point(280, 354)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(86, 23)
         Me.Button4.TabIndex = 24
         Me.Button4.Text = "Pay"
         Me.Button4.UseVisualStyleBackColor = True
+        '
+        'TextBox6
+        '
+        Me.TextBox6.Location = New System.Drawing.Point(120, 271)
+        Me.TextBox6.Name = "TextBox6"
+        Me.TextBox6.Size = New System.Drawing.Size(200, 21)
+        Me.TextBox6.TabIndex = 27
+        '
+        'Label8
+        '
+        Me.Label8.AutoSize = True
+        Me.Label8.Location = New System.Drawing.Point(15, 276)
+        Me.Label8.Name = "Label8"
+        Me.Label8.Size = New System.Drawing.Size(59, 16)
+        Me.Label8.TabIndex = 28
+        Me.Label8.Text = "OutStanding"
+        '
+        'Label11
+        '
+        Me.Label11.AutoSize = True
+        Me.Label11.Location = New System.Drawing.Point(15, 303)
+        Me.Label11.Name = "Label11"
+        Me.Label11.Size = New System.Drawing.Size(42, 16)
+        Me.Label11.TabIndex = 29
+        Me.Label11.Text = "Balance"
+        '
+        'TextBox8
+        '
+        Me.TextBox8.Location = New System.Drawing.Point(120, 298)
+        Me.TextBox8.Name = "TextBox8"
+        Me.TextBox8.Size = New System.Drawing.Size(200, 21)
+        Me.TextBox8.TabIndex = 30
         '
         'Paymentfrm
         '
@@ -245,11 +282,15 @@ Partial Class Paymentfrm
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.Silver
         Me.ClientSize = New System.Drawing.Size(378, 384)
+        Me.Controls.Add(Me.TextBox8)
+        Me.Controls.Add(Me.Label11)
+        Me.Controls.Add(Me.Label8)
+        Me.Controls.Add(Me.TextBox6)
+        Me.Controls.Add(Me.Label10)
+        Me.Controls.Add(Me.ComboBox2)
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.TextBox7)
         Me.Controls.Add(Me.Label9)
-        Me.Controls.Add(Me.TextBox6)
-        Me.Controls.Add(Me.Label8)
         Me.Controls.Add(Me.ComboBox1)
         Me.Controls.Add(Me.Button3)
         Me.Controls.Add(Me.Button2)
@@ -293,9 +334,13 @@ Partial Class Paymentfrm
     Friend WithEvents Button2 As Button
     Friend WithEvents Button3 As Button
     Friend WithEvents ComboBox1 As ComboBox
-    Friend WithEvents Label8 As Label
-    Friend WithEvents TextBox6 As TextBox
     Friend WithEvents Label9 As Label
     Friend WithEvents TextBox7 As TextBox
+    Friend WithEvents ComboBox2 As ComboBox
+    Friend WithEvents Label10 As Label
     Friend WithEvents Button4 As Button
+    Friend WithEvents TextBox6 As TextBox
+    Friend WithEvents Label8 As Label
+    Friend WithEvents Label11 As Label
+    Friend WithEvents TextBox8 As TextBox
 End Class

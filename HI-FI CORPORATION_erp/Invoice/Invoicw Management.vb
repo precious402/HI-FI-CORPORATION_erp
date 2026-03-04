@@ -130,11 +130,24 @@ Public Class Invoicw_Management
     End Sub
     Private Sub dgvInvoices_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DataGridView1.CellClick
         If e.RowIndex >= 0 Then
+            If dgvInvoices.SelectedRows.Count = 0 Then
+                MessageBox.Show("Please select an invoice.")
+                Exit Sub
+            End If
+
+            Dim row As DataGridViewRow = dgvInvoices.SelectedRows(0)
+            Dim Status As String = row.Cells("Status").Value.ToString()
+
+            If Status = "Paid" Then
+                MessageBox.Show("This invoice is already fully paid.")
+                Exit Sub
+            End If
             Dim Paymentfrm As New Paymentfrm
 
-            ' Paymentfrm.TextBox2.Text = DataGridView1.Rows(e.RowIndex).Cells("InvoiceID").Value.ToString()
-            ' Paymentfrm.TextBox1.Text = DataGridView1.Rows(e.RowIndex).Cells("Customer").Value.ToString()
-            ' Paymentfrm.TextBox3.Text = DataGridView1.Rows(e.RowIndex).Cells("AmountDue").Value.ToString()
+            Paymentfrm.TextBox2.Text = DataGridView1.Rows(e.RowIndex).Cells("Invoice_ID").Value.ToString()
+            Paymentfrm.TextBox1.Text = DataGridView1.Rows(e.RowIndex).Cells("Customer").Value.ToString()
+            Paymentfrm.TextBox3.Text = DataGridView1.Rows(e.RowIndex).Cells("Total_Amount").Value.ToString()
+            Paymentfrm.TextBox5.Text = DataGridView1.Rows(e.RowIndex).Cells("Status").Value.ToString()
 
             Paymentfrm.ShowDialog()
         End If
@@ -189,10 +202,14 @@ Public Class Invoicw_Management
     End Sub
 
     Private Sub btnEditInvoice_Click(sender As Object, e As EventArgs) Handles btnEditInvoice.Click
-        BankAccount.ShowDialog()
+        Bank_Account.ShowDialog()
     End Sub
 
     Private Sub DataGridView1_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DataGridView1.CellContentClick
 
+    End Sub
+
+    Private Sub btnDeleteInvoice_Click(sender As Object, e As EventArgs) Handles btnDeleteInvoice.Click
+        Account_Payables.ShowDialog()
     End Sub
 End Class

@@ -11,6 +11,12 @@ Public Class Create_Invoice
 
     Private productnames As New List(Of String)()
     Private products As New Dictionary(Of String, Decimal)()
+    Public Property SelectedOrderID As String
+    Public Property SelectedProduct As String
+    Public Property SelectedQuantity As String
+    Public Property SelectedUnit_Cost As String
+    Public Property SelectedDiscount As String
+
 
     '--- Constructor ---
     Public Sub New()
@@ -43,7 +49,21 @@ Public Class Create_Invoice
         ' Update totals
         UpdateTotal()
         LoadCompanyInfo()
+
         'LoadData()
+
+        If Not String.IsNullOrWhiteSpace(SelectedProduct) Then
+            Dim r As Integer = DataGridView1.Rows.Add()
+            With DataGridView1.Rows(r)
+                '.Cells("Invoice_ID").Value = SelectedOrderID
+                .Cells("Product").Value = SelectedProduct
+                .Cells("Quantity").Value = SelectedQuantity
+                .Cells("Unit_Cost").Value = SelectedUnit_Cost
+                .Cells("Discount").Value = SelectedDiscount
+                '.Cells("Status").Value = "Pending"
+            End With
+        End If
+
     End Sub
 
     '======================
@@ -119,7 +139,7 @@ Public Class Create_Invoice
     '======================
     ' SETUP DATAGRIDVIEW
     '======================
-    Private Sub SetupDataGridView()
+    Public Sub SetupDataGridView()
 
         DataGridView1.Columns.Clear()
         DataGridView1.AutoGenerateColumns = False
@@ -288,7 +308,7 @@ Public Class Create_Invoice
                 End Using
             End Using
         End If
-
+        UpdateTotal()
     End Sub
 
     Private Sub CalculateRow(row As DataGridViewRow)
@@ -417,12 +437,11 @@ Public Class Create_Invoice
                 Conn.Open()
 
                 Using Cmd As New OleDbCommand(
-                "INSERT INTO [Create_Invoice] ([Customer], [Product],  [Sub_Total], [Discount], [Total_Amount], [Invoice_Date], [Due_Date], [Invoice_No], [Invoice_ID], [Status], [Terms], [Transanction]) " &
+                "INSERT INTO [Create_Invoice] ([Customer], [Sub_Total], [Discount], [Total_Amount], [Invoice_Date], [Due_Date], [Invoice_No], [Invoice_ID], [Status], [Terms], [Transanction], [Product]) " &
                 "VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", Conn)
 
                     ' Note: OleDb uses positional parameters. The order here must match the ? placeholders.
                     Cmd.Parameters.AddWithValue("@p1", ComboBox1.Text)
-                    Cmd.Parameters.AddWithValue("@p2", TextBox5.Text)
                     Cmd.Parameters.AddWithValue("@p3", TextBox1.Text)
                     Cmd.Parameters.AddWithValue("@p4", TextBox3.Text)
                     Cmd.Parameters.AddWithValue("@p5", TextBox4.Text)
@@ -433,7 +452,7 @@ Public Class Create_Invoice
                     Cmd.Parameters.AddWithValue("@p5", ComboBox2.Text)
                     Cmd.Parameters.AddWithValue("@p6", ComboBox4.Text)
                     Cmd.Parameters.AddWithValue("@p7", TextBox9.Text)
-
+                    Cmd.Parameters.AddWithValue("@p2", TextBox5.Text)
                     Cmd.ExecuteNonQuery()
                 End Using
                 Conn.Close()
@@ -455,7 +474,7 @@ Public Class Create_Invoice
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error)
         End Try
-
+        Invoicw_Management.ShowDialog()
     End Sub
 
     Private Sub DataGridView1_DataError(sender As Object, e As DataGridViewDataErrorEventArgs) Handles DataGridView1.DataError
