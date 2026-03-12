@@ -238,7 +238,7 @@ Public Class Paymentfrm
                     Dim Frm As Order_form = Application.OpenForms().OfType(Of Order_form).First
 
                     Frm.LoadData()
-                    Frm.Colo
+                    Frm.ColorGrid()
                 End If
                 conn.Close()
             Catch ex As Exception
@@ -291,7 +291,7 @@ Public Class Paymentfrm
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
-
+        'My.Settings.UserName = 
     End Sub
 
     Private Sub TextBox8_TextChanged(sender As Object, e As EventArgs) Handles TextBox8.TextChanged

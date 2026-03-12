@@ -43,31 +43,31 @@ Partial Class Order_form
         Me.Label7 = New System.Windows.Forms.Label()
         Me.ComboBox2 = New System.Windows.Forms.ComboBox()
         Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.Label11 = New System.Windows.Forms.Label()
         Me.ComboBox1 = New System.Windows.Forms.ComboBox()
+        Me.TextBox8 = New System.Windows.Forms.TextBox()
+        Me.Label14 = New System.Windows.Forms.Label()
         Me.TextBox3 = New System.Windows.Forms.TextBox()
         Me.Label16 = New System.Windows.Forms.Label()
         Me.Label15 = New System.Windows.Forms.Label()
-        Me.Label14 = New System.Windows.Forms.Label()
         Me.Panel3 = New System.Windows.Forms.Panel()
         Me.TextBox5 = New System.Windows.Forms.TextBox()
+        Me.TextBox2 = New System.Windows.Forms.TextBox()
         Me.TextBox6 = New System.Windows.Forms.TextBox()
         Me.TextBox7 = New System.Windows.Forms.TextBox()
         Me.Label13 = New System.Windows.Forms.Label()
         Me.Label17 = New System.Windows.Forms.Label()
-        Me.TextBox2 = New System.Windows.Forms.TextBox()
-        Me.TextBox8 = New System.Windows.Forms.TextBox()
         Me.TextBox9 = New System.Windows.Forms.TextBox()
         Me.Panel4 = New System.Windows.Forms.Panel()
+        Me.Label20 = New System.Windows.Forms.Label()
+        Me.Label19 = New System.Windows.Forms.Label()
+        Me.Label18 = New System.Windows.Forms.Label()
+        Me.TextBox10 = New System.Windows.Forms.TextBox()
+        Me.TextBox4 = New System.Windows.Forms.TextBox()
+        Me.TextBox1 = New System.Windows.Forms.TextBox()
         Me.Label1 = New System.Windows.Forms.Label()
-        Me.Label11 = New System.Windows.Forms.Label()
         Me.Panel5 = New System.Windows.Forms.Panel()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
-        Me.TextBox1 = New System.Windows.Forms.TextBox()
-        Me.TextBox4 = New System.Windows.Forms.TextBox()
-        Me.TextBox10 = New System.Windows.Forms.TextBox()
-        Me.Label18 = New System.Windows.Forms.Label()
-        Me.Label19 = New System.Windows.Forms.Label()
-        Me.Label20 = New System.Windows.Forms.Label()
         Me.Panel1.SuspendLayout()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel2.SuspendLayout()
@@ -272,6 +272,16 @@ Partial Class Order_form
         Me.Panel2.Size = New System.Drawing.Size(386, 166)
         Me.Panel2.TabIndex = 26
         '
+        'Label11
+        '
+        Me.Label11.AutoSize = True
+        Me.Label11.Font = New System.Drawing.Font("Arial", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label11.Location = New System.Drawing.Point(73, 13)
+        Me.Label11.Name = "Label11"
+        Me.Label11.Size = New System.Drawing.Size(175, 22)
+        Me.Label11.TabIndex = 31
+        Me.Label11.Text = "Order Information"
+        '
         'ComboBox1
         '
         Me.ComboBox1.FormattingEnabled = True
@@ -279,6 +289,23 @@ Partial Class Order_form
         Me.ComboBox1.Name = "ComboBox1"
         Me.ComboBox1.Size = New System.Drawing.Size(290, 21)
         Me.ComboBox1.TabIndex = 30
+        '
+        'TextBox8
+        '
+        Me.TextBox8.Location = New System.Drawing.Point(93, 81)
+        Me.TextBox8.Multiline = True
+        Me.TextBox8.Name = "TextBox8"
+        Me.TextBox8.Size = New System.Drawing.Size(290, 46)
+        Me.TextBox8.TabIndex = 28
+        '
+        'Label14
+        '
+        Me.Label14.AutoSize = True
+        Me.Label14.Location = New System.Drawing.Point(9, 140)
+        Me.Label14.Name = "Label14"
+        Me.Label14.Size = New System.Drawing.Size(44, 13)
+        Me.Label14.TabIndex = 2
+        Me.Label14.Text = "Product"
         '
         'TextBox3
         '
@@ -305,15 +332,6 @@ Partial Class Order_form
         Me.Label15.TabIndex = 3
         Me.Label15.Text = "Quantity"
         '
-        'Label14
-        '
-        Me.Label14.AutoSize = True
-        Me.Label14.Location = New System.Drawing.Point(9, 140)
-        Me.Label14.Name = "Label14"
-        Me.Label14.Size = New System.Drawing.Size(44, 13)
-        Me.Label14.TabIndex = 2
-        Me.Label14.Text = "Product"
-        '
         'Panel3
         '
         Me.Panel3.Controls.Add(Me.TextBox5)
@@ -338,6 +356,13 @@ Partial Class Order_form
         Me.TextBox5.Name = "TextBox5"
         Me.TextBox5.Size = New System.Drawing.Size(202, 20)
         Me.TextBox5.TabIndex = 30
+        '
+        'TextBox2
+        '
+        Me.TextBox2.Location = New System.Drawing.Point(89, 29)
+        Me.TextBox2.Name = "TextBox2"
+        Me.TextBox2.Size = New System.Drawing.Size(202, 20)
+        Me.TextBox2.TabIndex = 6
         '
         'TextBox6
         '
@@ -371,21 +396,6 @@ Partial Class Order_form
         Me.Label17.TabIndex = 5
         Me.Label17.Text = "Discount"
         '
-        'TextBox2
-        '
-        Me.TextBox2.Location = New System.Drawing.Point(89, 29)
-        Me.TextBox2.Name = "TextBox2"
-        Me.TextBox2.Size = New System.Drawing.Size(202, 20)
-        Me.TextBox2.TabIndex = 6
-        '
-        'TextBox8
-        '
-        Me.TextBox8.Location = New System.Drawing.Point(93, 81)
-        Me.TextBox8.Multiline = True
-        Me.TextBox8.Name = "TextBox8"
-        Me.TextBox8.Size = New System.Drawing.Size(290, 46)
-        Me.TextBox8.TabIndex = 28
-        '
         'TextBox9
         '
         Me.TextBox9.Location = New System.Drawing.Point(98, 94)
@@ -412,6 +422,54 @@ Partial Class Order_form
         Me.Panel4.Size = New System.Drawing.Size(248, 249)
         Me.Panel4.TabIndex = 33
         '
+        'Label20
+        '
+        Me.Label20.AutoSize = True
+        Me.Label20.Location = New System.Drawing.Point(8, 228)
+        Me.Label20.Name = "Label20"
+        Me.Label20.Size = New System.Drawing.Size(45, 13)
+        Me.Label20.TabIndex = 40
+        Me.Label20.Text = "Address"
+        '
+        'Label19
+        '
+        Me.Label19.AutoSize = True
+        Me.Label19.Location = New System.Drawing.Point(8, 193)
+        Me.Label19.Name = "Label19"
+        Me.Label19.Size = New System.Drawing.Size(32, 13)
+        Me.Label19.TabIndex = 39
+        Me.Label19.Text = "Email"
+        '
+        'Label18
+        '
+        Me.Label18.AutoSize = True
+        Me.Label18.Location = New System.Drawing.Point(8, 144)
+        Me.Label18.Name = "Label18"
+        Me.Label18.Size = New System.Drawing.Size(84, 13)
+        Me.Label18.TabIndex = 38
+        Me.Label18.Text = "Contact Number"
+        '
+        'TextBox10
+        '
+        Me.TextBox10.Location = New System.Drawing.Point(98, 225)
+        Me.TextBox10.Name = "TextBox10"
+        Me.TextBox10.Size = New System.Drawing.Size(147, 20)
+        Me.TextBox10.TabIndex = 37
+        '
+        'TextBox4
+        '
+        Me.TextBox4.Location = New System.Drawing.Point(98, 193)
+        Me.TextBox4.Name = "TextBox4"
+        Me.TextBox4.Size = New System.Drawing.Size(147, 20)
+        Me.TextBox4.TabIndex = 36
+        '
+        'TextBox1
+        '
+        Me.TextBox1.Location = New System.Drawing.Point(98, 141)
+        Me.TextBox1.Name = "TextBox1"
+        Me.TextBox1.Size = New System.Drawing.Size(147, 20)
+        Me.TextBox1.TabIndex = 35
+        '
         'Label1
         '
         Me.Label1.AutoSize = True
@@ -421,16 +479,6 @@ Partial Class Order_form
         Me.Label1.Size = New System.Drawing.Size(68, 22)
         Me.Label1.TabIndex = 34
         Me.Label1.Text = "Bill To"
-        '
-        'Label11
-        '
-        Me.Label11.AutoSize = True
-        Me.Label11.Font = New System.Drawing.Font("Arial", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label11.Location = New System.Drawing.Point(73, 13)
-        Me.Label11.Name = "Label11"
-        Me.Label11.Size = New System.Drawing.Size(175, 22)
-        Me.Label11.TabIndex = 31
-        Me.Label11.Text = "Order Information"
         '
         'Panel5
         '
@@ -447,54 +495,6 @@ Partial Class Order_form
         Me.PictureBox1.Size = New System.Drawing.Size(305, 229)
         Me.PictureBox1.TabIndex = 5
         Me.PictureBox1.TabStop = False
-        '
-        'TextBox1
-        '
-        Me.TextBox1.Location = New System.Drawing.Point(98, 141)
-        Me.TextBox1.Name = "TextBox1"
-        Me.TextBox1.Size = New System.Drawing.Size(147, 20)
-        Me.TextBox1.TabIndex = 35
-        '
-        'TextBox4
-        '
-        Me.TextBox4.Location = New System.Drawing.Point(98, 193)
-        Me.TextBox4.Name = "TextBox4"
-        Me.TextBox4.Size = New System.Drawing.Size(147, 20)
-        Me.TextBox4.TabIndex = 36
-        '
-        'TextBox10
-        '
-        Me.TextBox10.Location = New System.Drawing.Point(98, 225)
-        Me.TextBox10.Name = "TextBox10"
-        Me.TextBox10.Size = New System.Drawing.Size(147, 20)
-        Me.TextBox10.TabIndex = 37
-        '
-        'Label18
-        '
-        Me.Label18.AutoSize = True
-        Me.Label18.Location = New System.Drawing.Point(8, 144)
-        Me.Label18.Name = "Label18"
-        Me.Label18.Size = New System.Drawing.Size(84, 13)
-        Me.Label18.TabIndex = 38
-        Me.Label18.Text = "Contact Number"
-        '
-        'Label19
-        '
-        Me.Label19.AutoSize = True
-        Me.Label19.Location = New System.Drawing.Point(8, 193)
-        Me.Label19.Name = "Label19"
-        Me.Label19.Size = New System.Drawing.Size(32, 13)
-        Me.Label19.TabIndex = 39
-        Me.Label19.Text = "Email"
-        '
-        'Label20
-        '
-        Me.Label20.AutoSize = True
-        Me.Label20.Location = New System.Drawing.Point(8, 228)
-        Me.Label20.Name = "Label20"
-        Me.Label20.Size = New System.Drawing.Size(45, 13)
-        Me.Label20.TabIndex = 40
-        Me.Label20.Text = "Address"
         '
         'Order_form
         '

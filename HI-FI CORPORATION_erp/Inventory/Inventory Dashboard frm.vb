@@ -94,4 +94,12 @@ Public Class Inventory_Dashboard_frm
     Private Sub btnOverviewNav_Click(sender As Object, e As EventArgs) Handles btnOverviewNav.Click
         Order_form.ShowDialog()
     End Sub
+
+    Private Sub btnStockMovementsNav_Click(sender As Object, e As EventArgs) Handles btnStockMovementsNav.Click
+        Payable.ShowDialog()
+    End Sub
+
+    Private Sub btnAdjustStockNav_Click(sender As Object, e As EventArgs) Handles btnAdjustStockNav.Click
+        BankTransaction.ShowDialog
+    End Sub
 End Class

@@ -241,6 +241,12 @@
     <Compile Include="Order form.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Payable.Designer.vb">
+      <DependentUpon>Payable.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Payable.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Register.Designer.vb">
       <DependentUpon>Register.vb</DependentUpon>
     </Compile>
@@ -402,6 +408,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Order form.resx">
       <DependentUpon>Order form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payable.resx">
+      <DependentUpon>Payable.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Register.resx">
       <DependentUpon>Register.vb</DependentUpon>

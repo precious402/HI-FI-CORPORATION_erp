@@ -171,7 +171,9 @@ Public Class Order_form
             MessageBox.Show("Failed to save: " & ex.Message)
         End Try
         LoadData()
-        Account_Payables.ShowDialog()
+        Payable.ShowDialog()
+        ' LoadCartData()
+
     End Sub
 
     Private Function GetRow(table As String, field As String, value As String) As OleDbDataReader
@@ -321,5 +323,20 @@ Public Class Order_form
 
     Private Sub TextBox2_TextChanged(sender As Object, e As EventArgs) Handles TextBox2.TextChanged
 
+    End Sub
+
+    Private Sub DataGridView1_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DataGridView1.CellDoubleClick
+        If e.RowIndex < 0 Then Exit Sub
+        Dim Pay As New Payable()
+        Pay.SelectedSupplierID = DataGridView1.Rows(e.RowIndex).Cells("PO_ID").Value.ToString()
+        ' Pay.SelectedAccount.ID = DataGridView1.Rows(e.RowIndex).Cells("PO_ID").Value.ToString()
+        Pay.SelectedCustomer = DataGridView1.Rows(e.RowIndex).Cells("Supplier").Value.ToString
+        'Pay.Selected = DataGridView1.Rows(e.RowIndex).Cells("Supplier_ID").Value.ToString()
+        Pay.SelectedTax = DataGridView1.Rows(e.RowIndex).Cells("VAT").Value.ToString()
+        Pay.SelectedQty = DataGridView1.Rows(e.RowIndex).Cells("Quantity").Value.ToString
+        'Pay.SelectedDate = DataGridView1.Rows(e.RowIndex).Cells("PO_Date").Value.ToString()
+        'Pay.SelectedDue = DataGridView1.Rows(e.RowIndex).Cells("DueDate").Value.ToString()
+        Pay.InvoiceAmount = DataGridView1.Rows(e.RowIndex).Cells("Total").Value.ToString
+        Pay.ShowDialog()
     End Sub
 End Class
